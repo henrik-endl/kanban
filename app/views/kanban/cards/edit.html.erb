@@ -1,0 +1,17 @@
+<%= turbo_frame_tag dom_id(@card, :details) do %>
+  <%= form_with model: @card, class: "kb:space-y-3 kb:p-5" do |f| %>
+    <%= render "kanban/shared/errors", record: @card %>
+    <div>
+      <%= f.label :title, "Titel", class: "kb:block kb:text-sm kb:font-medium kb:text-gray-700" %>
+      <%= f.text_field :title, required: true, autofocus: true, class: "kb-input kb:mt-1" %>
+    </div>
+    <div>
+      <%= f.label :description, "Beschreibung", class: "kb:block kb:text-sm kb:font-medium kb:text-gray-700" %>
+      <%= f.text_area :description, rows: 6, class: "kb-input kb:mt-1" %>
+    </div>
+    <div class="kb:flex kb:gap-2">
+      <%= f.submit "Speichern", class: "kb-btn kb-btn-primary" %>
+      <%= link_to "Abbrechen", card_path(@card), class: "kb-btn kb-btn-secondary" %>
+    </div>
+  <% end %>
+<% end %>

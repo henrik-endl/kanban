@@ -1,0 +1,22 @@
+<% content_for :title, @card.title %>
+<%= render "kanban/shared/assets" %>
+
+<div class="kb-root">
+  <%= turbo_frame_tag "kanban_modal" do %>
+    <div class="kb:fixed kb:inset-0 kb:z-50 kb:flex kb:items-start kb:justify-center kb:overflow-y-auto kb:bg-black/40 kb:p-4 kb:sm:p-10"
+         data-controller="kanban--modal" data-action="keydown.esc@window->kanban--modal#close click->kanban--modal#closeOnBackdrop">
+      <div class="kb:w-full kb:max-w-2xl kb:rounded-xl kb:bg-white kb:shadow-xl">
+        <%= render "kanban/cards/details", card: @card %>
+
+        <section class="kb:border-t kb:border-gray-200 kb:p-5">
+          <h3 class="kb:mb-3 kb:text-sm kb:font-semibold kb:text-gray-700">Kommentare</h3>
+          <div id="<%= dom_id(@card, :comments) %>" class="kb:space-y-3">
+            <p class="kb:hidden kb:text-sm kb:text-gray-400 kb:italic kb:only:block">Noch keine Kommentare.</p>
+            <%= render @card.comments %>
+          </div>
+          <%= render "kanban/comments/form", card: @card, comment: Kanban::Comment.new %>
+        </section>
+      </div>
+    </div>
+  <% end %>
+</div>

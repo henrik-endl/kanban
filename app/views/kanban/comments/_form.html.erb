@@ -1,0 +1,5 @@
+<%= form_with model: [ card, comment ], id: dom_id(card, :comment_form), class: "kb:mt-4 kb:space-y-2" do |f| %>
+  <%= render "kanban/shared/errors", record: comment %>
+  <%= f.text_area :body, rows: 3, required: true, placeholder: "Kommentar schreiben …", class: "kb-input" %>
+  <%= f.submit "Kommentieren", class: "kb-btn kb-btn-primary" %>
+<% end %>

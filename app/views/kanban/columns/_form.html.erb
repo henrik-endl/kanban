@@ -1,0 +1,4 @@
+<%= form_with model: [ board, column ], class: "kb:w-72 kb:shrink-0 kb:space-y-2 kb:rounded-xl kb:border-2 kb:border-dashed kb:border-gray-300 kb:p-3" do |f| %>
+  <%= f.text_field :name, required: true, placeholder: "Neue Spalte …", class: "kb-input" %>
+  <%= f.submit "Spalte hinzufügen", class: "kb-btn kb-btn-secondary kb:w-full" %>
+<% end %>

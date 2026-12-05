@@ -1,0 +1,7 @@
+<% if @comment.persisted? %>
+  <%= turbo_stream.append dom_id(@card, :comments), @comment %>
+  <%= turbo_stream.replace dom_id(@card), @card %>
+  <%= turbo_stream.replace dom_id(@card, :comment_form), partial: "kanban/comments/form", locals: { card: @card, comment: Kanban::Comment.new } %>
+<% else %>
+  <%= turbo_stream.replace dom_id(@card, :comment_form), partial: "kanban/comments/form", locals: { card: @card, comment: @comment } %>
+<% end %>

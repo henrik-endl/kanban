@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <title><%= content_for(:title) || "Kanban" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body style="margin: 0; padding: 1.5rem; background: #f3f4f6;">
+    <%= yield %>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<%= turbo_frame_tag dom_id(@column, :header) do %>
+  <%= form_with model: @column, class: "kb:mb-3 kb:space-y-2" do |f| %>
+    <%= render "kanban/shared/errors", record: @column %>
+    <%= f.text_field :name, required: true, autofocus: true, class: "kb-input" %>
+    <div class="kb:flex kb:items-center kb:gap-2">
+      <%= f.submit "Speichern", class: "kb-btn kb-btn-primary" %>
+      <%= link_to "Abbrechen", board_path(@column.board), class: "kb-btn kb-btn-secondary" %>
+    </div>
+  <% end %>
+<% end %>

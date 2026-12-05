@@ -1,0 +1,8 @@
+<%= form_with model: [ column, card ], class: "kb:space-y-2" do |f| %>
+  <%= render "kanban/shared/errors", record: card %>
+  <%= f.text_field :title, required: true, autofocus: true, placeholder: "Titel der Karte …", class: "kb-input" %>
+  <div class="kb:flex kb:items-center kb:gap-2">
+    <%= f.submit "Hinzufügen", class: "kb-btn kb-btn-primary" %>
+    <%= link_to "Abbrechen", board_path(column.board), class: "kb-btn kb-btn-secondary" %>
+  </div>
+<% end %>

@@ -1,0 +1,25 @@
+<%= turbo_frame_tag dom_id(card, :details) do %>
+  <div class="kb:flex kb:items-start kb:justify-between kb:gap-4 kb:p-5 kb:pb-0">
+    <div class="kb:min-w-0">
+      <p class="kb:text-xs kb:font-medium kb:tracking-wide kb:text-gray-500 kb:uppercase">in <%= card.column.name %></p>
+      <h2 class="kb:mt-1 kb:text-xl kb:font-semibold kb:break-words kb:text-gray-900"><%= card.title %></h2>
+    </div>
+    <%= link_to "×", board_path(card.board), aria: { label: "Schließen" },
+          data: { action: "kanban--modal#close", turbo_frame: "_top" },
+          class: "kb:rounded-md kb:px-2 kb:text-2xl kb:leading-none kb:text-gray-400 kb:hover:bg-gray-100 kb:hover:text-gray-700" %>
+  </div>
+
+  <div class="kb:p-5">
+    <% if card.description.present? %>
+      <div class="kb:space-y-2 kb:text-sm kb:text-gray-700"><%= simple_format card.description %></div>
+    <% else %>
+      <p class="kb:text-sm kb:text-gray-400 kb:italic">Keine Beschreibung.</p>
+    <% end %>
+
+    <div class="kb:mt-4 kb:flex kb:gap-2">
+      <%= link_to "Bearbeiten", edit_card_path(card), class: "kb-btn kb-btn-secondary" %>
+      <%= button_to "Karte löschen", card_path(card), method: :delete, class: "kb-btn kb-btn-danger",
+            form: { data: { turbo_confirm: "Karte wirklich löschen?", turbo_frame: "_top" } } %>
+    </div>
+  </div>
+<% end %>

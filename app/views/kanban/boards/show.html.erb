@@ -1,0 +1,23 @@
+<% content_for :title, @board.name %>
+<%= turbo_refreshes_with method: :morph, scroll: :preserve %>
+<%= render "kanban/shared/assets" %>
+
+<div class="kb-root">
+  <div class="kb:mb-6 kb:flex kb:flex-wrap kb:items-center kb:justify-between kb:gap-3">
+    <div class="kb:flex kb:items-center kb:gap-4">
+      <%= link_to "← Boards", boards_path, class: "kb:text-sm kb:text-gray-500 kb:hover:text-gray-700" %>
+      <h1 class="kb:text-2xl kb:font-bold"><%= @board.name %></h1>
+    </div>
+    <div class="kb:flex kb:gap-2">
+      <%= link_to "Umbenennen", edit_board_path(@board), class: "kb-btn kb-btn-secondary" %>
+      <%= button_to "Board löschen", board_path(@board), method: :delete, class: "kb-btn kb-btn-danger",
+            form: { data: { turbo_confirm: "Board mit allen Spalten und Karten löschen?" } } %>
+    </div>
+  </div>
+
+  <div class="kb:flex kb:items-start kb:gap-4 kb:overflow-x-auto kb:pb-4">
+    <%= render @columns %>
+    <%= render "kanban/columns/form", board: @board, column: Kanban::Column.new %>
+  </div>
+  <%= turbo_frame_tag "kanban_modal" %>
+</div>

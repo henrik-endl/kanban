@@ -1,0 +1,9 @@
+<div id="<%= dom_id(comment) %>" class="kb:group kb:rounded-lg kb:bg-gray-50 kb:p-3">
+  <div class="kb:flex kb:items-center kb:justify-between kb:text-xs kb:text-gray-500">
+    <time datetime="<%= comment.created_at.iso8601 %>"><%= comment.created_at.strftime("%d.%m.%Y, %H:%M") %></time>
+    <%= button_to "Löschen", comment_path(comment), method: :delete,
+          class: "kb:cursor-pointer kb:text-red-600 kb:opacity-0 kb:transition kb:group-hover:opacity-100 kb:hover:underline kb:focus:opacity-100",
+          form: { data: { turbo_confirm: "Kommentar löschen?" } } %>
+  </div>
+  <div class="kb:mt-1 kb:space-y-2 kb:text-sm kb:break-words kb:text-gray-800"><%= simple_format comment.body %></div>
+</div>

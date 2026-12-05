@@ -1,0 +1,2 @@
+<%= turbo_stream.replace dom_id(@card), @card %>
+<%= turbo_stream.replace dom_id(@card, :details), partial: "kanban/cards/details", locals: { card: @card } %>

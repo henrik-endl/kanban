@@ -1,0 +1,22 @@
+<% content_for :title, "Boards" %>
+<%= render "kanban/shared/assets" %>
+
+<div class="kb-root">
+  <div class="kb:mx-auto kb:max-w-4xl">
+    <h1 class="kb:mb-6 kb:text-2xl kb:font-bold">Boards</h1>
+
+    <% if @boards.any? %>
+      <div class="kb:mb-8 kb:grid kb:gap-4 kb:sm:grid-cols-2 kb:lg:grid-cols-3">
+        <% @boards.each do |board| %>
+          <%= link_to board.name, board, class: "kb:rounded-xl kb:bg-white kb:p-5 kb:font-semibold kb:shadow-sm kb:ring-1 kb:ring-gray-200 kb:transition kb:hover:ring-blue-400" %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="kb:mb-8 kb:text-gray-500">Noch keine Boards vorhanden. Lege dein erstes Board an.</p>
+    <% end %>
+
+    <div class="kb:max-w-md">
+      <%= render "kanban/boards/form", board: @board %>
+    </div>
+  </div>
+</div>

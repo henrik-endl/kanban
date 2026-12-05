@@ -1,0 +1,10 @@
+<% content_for :title, "Board umbenennen" %>
+<%= render "kanban/shared/assets" %>
+
+<div class="kb-root">
+  <div class="kb:mx-auto kb:max-w-md">
+    <h1 class="kb:mb-6 kb:text-2xl kb:font-bold">Board umbenennen</h1>
+    <%= render "kanban/boards/form", board: @board %>
+    <%= link_to "Zurück zum Board", board_path(@board), class: "kb:mt-4 kb:inline-block kb:text-sm kb:text-gray-500 kb:hover:underline" %>
+  </div>
+</div>

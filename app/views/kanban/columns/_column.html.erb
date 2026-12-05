@@ -1,0 +1,22 @@
+<section id="<%= dom_id(column) %>" class="kb:w-72 kb:shrink-0 kb:rounded-xl kb:bg-gray-200/70 kb:p-3">
+  <%= turbo_frame_tag dom_id(column, :header) do %>
+    <div class="kb:group kb:mb-3 kb:flex kb:items-center kb:justify-between kb:gap-2">
+      <h2 class="kb:truncate kb:font-semibold kb:text-gray-700"><%= column.name %></h2>
+      <div class="kb:flex kb:items-center kb:gap-1 kb:text-xs kb:opacity-0 kb:transition kb:group-hover:opacity-100 kb:focus-within:opacity-100">
+        <%= link_to "Umbenennen", edit_column_path(column), class: "kb:rounded kb:px-1.5 kb:py-0.5 kb:text-gray-600 kb:hover:bg-gray-300" %>
+        <%= button_to "Löschen", column_path(column), method: :delete, class: "kb:cursor-pointer kb:rounded kb:px-1.5 kb:py-0.5 kb:text-red-600 kb:hover:bg-red-100",
+              form: { data: { turbo_confirm: "Spalte „#{column.name}“ mit allen Karten löschen?", turbo_frame: "_top" } } %>
+      </div>
+    </div>
+  <% end %>
+
+  <div id="<%= dom_id(column, :cards) %>" class="kb:flex kb:min-h-12 kb:flex-col kb:gap-2"
+       data-controller="kanban--sortable" data-kanban--sortable-group-value="cards" data-column-id="<%= column.id %>">
+    <%= render column.cards %>
+  </div>
+
+  <%= turbo_frame_tag dom_id(column, :new_card), class: "kb:mt-2 kb:block" do %>
+    <%= link_to "+ Karte hinzufügen", new_column_card_path(column),
+          class: "kb:block kb:rounded-md kb:px-2 kb:py-1.5 kb:text-sm kb:text-gray-600 kb:hover:bg-gray-300/60 kb:hover:text-gray-900" %>
+  <% end %>
+</section>

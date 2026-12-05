@@ -1,0 +1,6 @@
+<% if @card.persisted? %>
+  <%= turbo_stream.append dom_id(@column, :cards), @card %>
+  <%= turbo_stream.update dom_id(@column, :new_card), partial: "kanban/cards/new_form", locals: { column: @column, card: Kanban::Card.new } %>
+<% else %>
+  <%= turbo_stream.update dom_id(@column, :new_card), partial: "kanban/cards/new_form", locals: { column: @column, card: @card } %>
+<% end %>

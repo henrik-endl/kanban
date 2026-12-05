@@ -1,0 +1,7 @@
+<% if record.errors.any? %>
+  <ul class="kb:rounded-md kb:bg-red-50 kb:px-3 kb:py-2 kb:text-sm kb:text-red-700">
+    <% record.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+  </ul>
+<% end %>

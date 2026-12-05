@@ -1,0 +1,8 @@
+<%= form_with model: board, class: "kb:space-y-2" do |f| %>
+  <%= render "kanban/shared/errors", record: board %>
+  <%= f.label :name, board.persisted? ? "Name" : "Neues Board", class: "kb:block kb:text-sm kb:font-medium kb:text-gray-700" %>
+  <div class="kb:flex kb:gap-2">
+    <%= f.text_field :name, required: true, placeholder: "z. B. Projekt Alpha", class: "kb-input" %>
+    <%= f.submit board.persisted? ? "Speichern" : "Anlegen", class: "kb-btn kb-btn-primary" %>
+  </div>
+<% end %>
